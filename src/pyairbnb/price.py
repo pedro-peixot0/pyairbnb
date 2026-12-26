@@ -102,9 +102,10 @@ def _parse_price_response(data: dict) -> dict:
         _price_data = utils.get_nested_value(section, "section.structuredDisplayPrice", {})
         _details = utils.get_nested_value(_price_data, "explanationData.priceDetails", [])
 
+        primary_price = utils.get_nested_value(_price_data, "primaryLine.price")
         discounted_price = utils.get_nested_value(_price_data, "primaryLine.discountedPrice")
         original_price = utils.get_nested_value(_price_data, "primaryLine.originalPrice")
-        qualifier = utils.get_nested_value(_price_data, "primaryLine.qualifier", {})
+        qualifier = utils.get_nested_value(_price_data, "primaryLine.qualifier")
         details = {
             item.get("description"): item.get("priceString")
             for detail in _details
@@ -113,7 +114,7 @@ def _parse_price_response(data: dict) -> dict:
         }
         
         finalData["main"] = {
-            "price": discounted_price or original_price,
+            "price": primary_price or discounted_price or original_price,
             "discountedPrice": discounted_price,
             "originalPrice": original_price,
             "qualifier": qualifier,

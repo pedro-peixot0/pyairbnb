@@ -126,7 +126,7 @@ class CalendarModelTests(unittest.TestCase):
         cases = (
             (CalendarDayPrice, price_fixture, "__typename", "UnknownPrice"),
             (CalendarDay, day_fixture, "calendarDate", "2026-02-30"),
-            (CalendarConditions, conditions_fixture, "endDayOfWeek", "MONDAY"),
+            (CalendarConditions, conditions_fixture, "endDayOfWeek", 7),
             (CalendarConditionRange, condition_range_fixture, "endDate", "2026-02-30"),
             (CalendarMonth, month_fixture, "month", 13),
         )

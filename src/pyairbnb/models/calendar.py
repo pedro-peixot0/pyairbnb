@@ -91,7 +91,7 @@ class CalendarConditions:
     typename: str
     closed_to_arrival: bool
     closed_to_departure: bool
-    end_day_of_week: None
+    end_day_of_week: int | None
     min_nights: int
     max_nights: int
 
@@ -117,7 +117,7 @@ class CalendarConditions:
         typename = reader.literal("__typename", "MerlinCalendarConditions")
         arrival = reader.boolean("closedToArrival")
         departure = reader.boolean("closedToDeparture")
-        reader.null("endDayOfWeek")
+        end_day = reader.nullable_integer("endDayOfWeek", minimum=0, maximum=6)
         min_nights = reader.integer("minNights")
         max_nights = reader.integer("maxNights")
         reader.raise_if_invalid()
@@ -125,7 +125,7 @@ class CalendarConditions:
             cast(str, typename),
             cast(bool, arrival),
             cast(bool, departure),
-            None,
+            end_day,
             cast(int, min_nights),
             cast(int, max_nights),
         )

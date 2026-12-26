@@ -163,6 +163,14 @@ class _ObjectReader:
             return None
         return converted
 
+    def nullable_integer(
+        self, field: str, *, minimum: int = 0, maximum: int | None = None,
+    ) -> int | None:
+        present, value = self._value(field)
+        if not present or value is None:
+            return None
+        return self.integer(field, minimum=minimum, maximum=maximum)
+
     def date(self, field: str) -> str | None:
         value = self.string(field)
         if value is None:
